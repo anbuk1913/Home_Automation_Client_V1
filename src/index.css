@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scroll-behavior: smooth;
+    user-select: none;
+  }
+
+  body {
+    background-color: #1a1d23;
+    color: #e5e7eb;
+    font-family: 'Quicksand', sans-serif;
+  }
+}
+
+/* Circuit loading animation traces */
+.trace-bg {
+  stroke: #333;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.trace-flow {
+  stroke-width: 1.8;
+  fill: none;
+  stroke-dasharray: 40 400;
+  stroke-dashoffset: 438;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: traceFlow 3s cubic-bezier(0.5, 0, 0.9, 1) infinite;
+}
+
+.trace-flow.yellow {
+  stroke: #ffea00;
+  color: #ffea00;
+}
+
+.trace-flow.blue {
+  stroke: #00ccff;
+  color: #00ccff;
+}
+
+.trace-flow.green {
+  stroke: #00ff15;
+  color: #00ff15;
+}
+
+.trace-flow.purple {
+  stroke: #9900ff;
+  color: #9900ff;
+}
+
+.trace-flow.red {
+  stroke: #ff3300;
+  color: #ff3300;
+}
+
+@keyframes traceFlow {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0f0f0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8cbf3a;
+}
